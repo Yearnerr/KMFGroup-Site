@@ -2,5 +2,7 @@
   "name": "KMFGroup",
   "description": "Официальный сайт творческого объединения KMFGroup - проекты United Lore, The Central Problem, Yearnerr PVP 2 и новости.",
   "requestFramePermissions": [],
-  "majorCapabilities": []
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
 }
