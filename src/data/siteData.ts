@@ -1,0 +1,293 @@
+import { SiteContent } from '../types';
+
+const BASE_URL =
+  typeof import.meta !== 'undefined' && import.meta.env?.BASE_URL
+    ? import.meta.env.BASE_URL
+    : './';
+
+export const ATTACHED_UNITED_LORE_PDF_URL = `${BASE_URL}assets/aistudio/UNITED_LORE_EXPANDED_EDITION_1-6_f5747a58.pdf`;
+
+/**
+ * Основной файл с контентом сайта KMFGroup.
+ * Чтобы закрепить изменения для всех на GitHub, используйте кнопку
+ * "Экспорт" в режиме администратора и замените содержимое этого файла.
+ */
+export const DEFAULT_SITE_CONTENT: SiteContent = {
+  hopesAndDreams: {
+    title: 'Hopes & Dreams',
+    founded: 'сентябрь 2025',
+    bannerUrl: '',
+    inviteUrl: 'https://discord.gg/9bV3GugxAF',
+    descriptionParagraphs: [
+      'Hopes & Dreams был создан одним из основателей KMFGroup - Mr. Sneeze.',
+      'Изначально сервер создавался как Minecraft-сервер, чтобы собираться и играть вместе. Со временем он вырос и переформировался в Hopes & Dreams.',
+      'Сейчас это домашняя площадка для проектов KMFGroup, а также открытый сервер для всех желающих - вход проходит через отбор модерации.',
+    ],
+    staff: [
+      {
+        id: 'owner',
+        role: 'Владелец сервера и главный админ',
+        name: 'Mr. Sneeze',
+      },
+      {
+        id: 'head-mod',
+        role: 'Главный модератор',
+        name: 'CursedArchi',
+      },
+      {
+        id: 'mod-yearnerr',
+        role: 'Модерация',
+        name: 'Yearnerr',
+      },
+      {
+        id: 'mod-runnel',
+        role: 'Модерация',
+        name: 'Runnel',
+      },
+    ],
+  },
+  unitedLore: {
+    editionTitle: 'UNITED LORE: EXPANDED EDITION 1-6',
+    tagline:
+      'Погрузитесь в обновленную историю Центральной Реальности в самом полном издании.',
+    introNote: 'Данное издание подготовлено специально для широкой публикации.',
+    publisher: 'Творческое объединение KMFGroup',
+    chiefEditor: 'Yearnerr - Nuclear Ant',
+    releaseYear: '2025',
+    expandedPdfUrl: ATTACHED_UNITED_LORE_PDF_URL,
+    expandedPdfName: 'UNITED LORE EXPANDED EDITION 1-6.pdf',
+    highlights: [
+      {
+        title: 'Переиздание выпусков 1-5',
+        text: 'Мы провели масштабную работу над ошибками. Исправлена логика повествования, устранены опечатки и улучшено оформление, чтобы чтение приносило максимум удовольствия.',
+      },
+      {
+        title: 'Новый выпуск №6',
+        text: 'Прямое продолжение истории, доступное впервые.',
+      },
+      {
+        title: 'UNITED LORE: PRELUDE',
+        text: 'Эксклюзивная предыстория, раскрывающая истоки и устройство Центральной Реальности.',
+      },
+    ],
+    items: [
+      {
+        id: 'prelude',
+        label: 'Предыстория',
+        title: 'UNITED LORE: PRELUDE',
+        description:
+          'Эксклюзивная предыстория, раскрывающая истоки и устройство Центральной Реальности.',
+      },
+      {
+        id: 'issue-1',
+        label: 'Выпуск 1',
+        title: 'United Lore #1',
+        description: 'Переизданный первый выпуск в составе Expanded Edition 1-6.',
+      },
+      {
+        id: 'issue-2',
+        label: 'Выпуск 2',
+        title: 'United Lore #2',
+        description: 'Переизданный второй выпуск в составе Expanded Edition 1-6.',
+      },
+      {
+        id: 'issue-3',
+        label: 'Выпуск 3',
+        title: 'United Lore #3',
+        description: 'Переизданный третий выпуск в составе Expanded Edition 1-6.',
+      },
+      {
+        id: 'issue-4',
+        label: 'Выпуск 4',
+        title: 'United Lore #4',
+        description: 'Переизданный четвёртый выпуск в составе Expanded Edition 1-6.',
+      },
+      {
+        id: 'issue-5',
+        label: 'Выпуск 5',
+        title: 'United Lore #5',
+        description: 'Переизданный пятый выпуск в составе Expanded Edition 1-6.',
+      },
+      {
+        id: 'issue-6',
+        label: 'Выпуск 6',
+        title: 'United Lore #6',
+        description: 'Новый выпуск и прямое продолжение истории, доступное впервые.',
+      },
+    ],
+    upcomingTitle: 'United Lore 7',
+    upcomingParagraphs: [
+      '7-ая часть United Lore будет в разы больше, чем отдельные выпуски из сборника Expanded Edition 1-6. Также в ней дебютирует Арчи!',
+      'На данный момент ведётся работа над 1-ой главой United Lore 7, которая будет в разы больше каждой отдельной главы.',
+      'Будет произведена работа над ошибками и исправление художественного стиля.',
+    ],
+  },
+  centralProblem: {
+    coverUrl: '',
+    description:
+      'The Central Problem - старый проект KMFDuo (раннее название KMFGroup).',
+    episodes: [
+      {
+        id: 1,
+        title: 'Серия 1 (без названия)',
+        summary: 'Добавьте описание первой вышедшей серии.',
+        youtubeUrl: '',
+        status: 'released',
+      },
+      {
+        id: 2,
+        title: 'Серия 2 (без названия)',
+        summary: 'Добавьте описание второй вышедшей серии.',
+        youtubeUrl: '',
+        status: 'released',
+      },
+      {
+        id: 3,
+        title: 'Серия 3 (без названия)',
+        summary: 'Добавьте описание третьей вышедшей серии.',
+        youtubeUrl: '',
+        status: 'released',
+      },
+      {
+        id: 4,
+        title: 'Серия 4 (без названия)',
+        summary: 'Добавьте описание четвёртой вышедшей серии.',
+        youtubeUrl: '',
+        status: 'released',
+      },
+      {
+        id: 5,
+        title: 'Серия 5',
+        summary: 'Планируемый выпуск.',
+        youtubeUrl: '',
+        status: 'planned',
+      },
+      {
+        id: 6,
+        title: 'Серия 6',
+        summary: 'Планируемый выпуск.',
+        youtubeUrl: '',
+        status: 'planned',
+      },
+      {
+        id: 7,
+        title: 'Серия 7',
+        summary: 'Планируемый выпуск.',
+        youtubeUrl: '',
+        status: 'planned',
+      },
+      {
+        id: 8,
+        title: 'Серия 8',
+        summary: 'Планируемый выпуск.',
+        youtubeUrl: '',
+        status: 'planned',
+      },
+    ],
+  },
+  yearnerrPvp2: {
+    title: 'Yearnerr PVP 2',
+    logoUrl: '',
+    releaseDate: '15 июня 2024',
+    developer: 'Yearnerr - Nuclear Ant',
+    descriptionParagraphs: [
+      'Это игра в жанре Королевской Битвы на острове Ареол, в которой игроки сражаются за последнее место.',
+      'Напрямую связано с United Lore и является его геймплейным продолжением.',
+    ],
+    gallery: [],
+  },
+  covers: [
+    {
+      id: 'love-in-a-bottle-gamer-cover',
+      title: 'Love In A Bottle - КАВЕР ГЕЙМЕРА',
+      description: 'Рофло-кавер на Love In A Bottle из 2 сезона Отеля Хазбин.',
+      credits: 'Yearner - единственный вокалист и работа над видеорядом и текстом.',
+      youtubeUrl: '',
+    },
+  ],
+  partners: {
+    clownsProdPhotoUrl: '',
+    clownsProdDescription:
+      'ClownsProd – это творческое объединение и т.д. Наши многоуважаемые друзья и спонсоры некоторых проектов. Возможно уклоняется от налоговой, но это пока не подтверждено.',
+    clownsProdWebsite: 'https://clwn.org/',
+    clownsProdDiscord: 'https://discord.gg/9cjzAekvT7',
+    clownsProdMembers: [
+      'Timtaran',
+      'Mr. Bub',
+      'Fourlly',
+      'Katefork',
+      'Rayshley',
+      'Evility',
+      'Ailpaka',
+    ],
+    childFactoryText:
+      "Child Suicide Factory - многоуважаемая организация, которая создала Feastables в Garry's Mod, а также много других замечательных вещей. Именно благодаря его яхте мы смогли попасть на остров Бубштейна.",
+  },
+  members: [
+    {
+      id: 'mr-sneeze',
+      slug: 'mr-sneeze',
+      name: 'Mr. Sneeze',
+      shortInfo:
+        'Сооснователь команды и создатель Hopes & Dreams. Помогает во многих проектах.',
+      fullBio:
+        'Сооснователь команды KMFGroup и создатель Discord-сервера Hopes & Dreams. Помогает во многих проектах объединения и участвует в развитии сообщества.',
+      photoUrl: '',
+      links: [],
+      media: [],
+    },
+    {
+      id: 'yearnerr-nuclear-ant',
+      slug: 'yearnerr-nuclear-ant',
+      name: 'Yearnerr - Nuclear Ant',
+      shortInfo:
+        'Сооснователь команды и создатель множества проектов, таких как Yearnerr PVP 1/2, United Lore, каверов и переозвучек.',
+      fullBio:
+        'Сооснователь KMFGroup, главный редактор United Lore: Expanded Edition 1-6 и создатель множества проектов объединения: Yearnerr PVP 1/2, United Lore, каверов и переозвучек.',
+      photoUrl: '',
+      links: [],
+      media: [],
+    },
+    {
+      id: 'runel',
+      slug: 'runel',
+      name: 'Runel',
+      shortInfo:
+        'Активный деятель команды и создатель персональных Minecraft-модов.',
+      fullBio:
+        'Активный участник KMFGroup и разработчик персональных Minecraft-модов. Также участвует в жизни команды и модерации.',
+      photoUrl: '',
+      links: [],
+      media: [],
+    },
+    {
+      id: 'cursedarchi',
+      slug: 'cursedarchi',
+      name: 'Cursedarchi',
+      shortInfo:
+        'Активный творческий деятель, помогающая во многих нынешних проектах.',
+      fullBio:
+        'Активная участница KMFGroup и главный модератор Hopes & Dreams. Помогает в редактировании и развитии многих текущих проектов объединения.',
+      photoUrl: '',
+      links: [],
+      media: [],
+    },
+  ],
+  news: [
+    {
+      id: 'new-site-launch-2026-12-30',
+      date: '2026-12-30',
+      title: 'Запуск нового сайта KMFGroup',
+      excerpt:
+        'Мы открыли обновлённый сайт объединения - теперь проекты, издания, каверы, участники и новости собираются в одном месте.',
+      paragraphs: [
+        'Сегодня у KMFGroup появился свой новый сайт. У каждого проекта и участника теперь своя отдельная страница, а общий раздел помогает быстро перейти к нужному направлению.',
+        'В разделе новостей будут выходить короткие заметки и обновления с точной датой публикации.',
+        'Дальше будем постепенно добавлять материалы, фото, видео и новые записи. Следите за обновлениями!',
+      ],
+      category: 'Сайт',
+      author: 'KMFGroup',
+      coverUrl: '',
+    },
+  ],
+};
