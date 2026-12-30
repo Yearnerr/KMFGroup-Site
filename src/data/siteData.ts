@@ -187,7 +187,7 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
       "title": "Love In A Bottle - КАВЕР ГЕЙМЕРА",
       "description": "Рофло-кавер на Love In A Bottle из 2 сезона Отеля Хазбин.",
       "credits": "Yearner - единственный вокалист и работа над видеорядом и текстом.",
-      "youtubeUrl": ""
+      "youtubeUrl": "https://www.youtube.com/watch?v=Ky7I0cAdqoA"
     }
   ],
   "partners": {
