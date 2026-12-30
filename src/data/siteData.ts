@@ -213,7 +213,7 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
       "name": "Mr. Sneeze",
       "shortInfo": "Сооснователь команды и создатель Hopes & Dreams. Помогает во многих проектах.",
       "fullBio": "Сооснователь команды KMFGroup и создатель Discord-сервера Hopes & Dreams. Помогает во многих проектах объединения и участвует в развитии сообщества.",
-      "photoUrl": "https://drive.google.com/file/d/1u6tNmcFCxXL1Ao8a4BYGRqQm3jQG5FZp/view?usp=drive_link",
+      "photoUrl": "",
       "links": [],
       "media": []
     },
@@ -223,7 +223,7 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
       "name": "Yearnerr - Nuclear Ant",
       "shortInfo": "Сооснователь команды и создатель множества проектов, таких как Yearnerr PVP 1/2, United Lore, каверов и переозвучек.",
       "fullBio": "Сооснователь KMFGroup, главный редактор United Lore: Expanded Edition 1-6 и создатель множества проектов объединения: Yearnerr PVP 1/2, United Lore, каверов и переозвучек.",
-      "photoUrl": "public/assets/aistudio/867f55b8040019f7e699c4bc538be166bc9f6519_full.jpg",
+      "photoUrl": "assets/aistudio/867f55b8040019f7e699c4bc538be166bc9f6519_full.jpg",
       "links": [],
       "media": []
     },
