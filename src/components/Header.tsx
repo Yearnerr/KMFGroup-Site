@@ -6,8 +6,10 @@ import { BrandLogo } from './BrandLogo';
 interface HeaderProps {
   currentPath: RoutePath;
   onNavigate: (path: RoutePath) => void;
+  siteLogoUrl?: string;
   isAdmin?: boolean;
   isDirty?: boolean;
+  onLogoClick?: () => void;
   onAdminBadgeClick?: () => void;
 }
 
@@ -22,8 +24,10 @@ const NAV_ITEMS: Array<{ path: RoutePath; label: string }> = [
 export function Header({
   currentPath,
   onNavigate,
+  siteLogoUrl = '',
   isAdmin = false,
   isDirty = false,
+  onLogoClick,
   onAdminBadgeClick,
 }: HeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -39,18 +43,30 @@ export function Header({
   return (
     <header className="sticky top-0 z-40 border-b border-white/10 bg-[#0b0c10]/75 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-        {/* Зона 1: Логотип KMFGroup с белым свечением */}
-        <a
-          href="#/"
-          onClick={(e) => {
-            e.preventDefault();
-            handleLinkClick('/');
-          }}
-          aria-label="KMFGroup - на главную"
-          className="flex shrink-0 items-center py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/70 rounded-md"
-        >
-          <BrandLogo variant="header" />
-        </a>
+        {/* Зона 1: Логотип Hopes & Dreams с белым свечением */}
+        {isAdmin && onLogoClick ? (
+          <button
+            type="button"
+            onClick={onLogoClick}
+            title="Нажмите, чтобы изменить логотип сайта"
+            aria-label="Изменить логотип сайта"
+            className="flex shrink-0 items-center rounded-md px-1 py-1 ring-1 ring-orange-400/40 transition-colors hover:ring-orange-300/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-400"
+          >
+            <BrandLogo variant="header" logoUrl={siteLogoUrl} />
+          </button>
+        ) : (
+          <a
+            href="#/"
+            onClick={(e) => {
+              e.preventDefault();
+              handleLinkClick('/');
+            }}
+            aria-label="Hopes & Dreams - на главную"
+            className="flex shrink-0 items-center rounded-md py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/70"
+          >
+            <BrandLogo variant="header" logoUrl={siteLogoUrl} />
+          </a>
+        )}
 
         {/* Зона 2: Навигация */}
         <nav

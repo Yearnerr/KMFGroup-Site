@@ -2,6 +2,7 @@ export type RoutePath = '/' | '/projects' | '/news' | '/members' | '/partners';
 
 export type ProjectSlug =
   | 'hopes-and-dreams'
+  | 'minecrafters'
   | 'united-lore'
   | 'the-central-problem'
   | 'yearnerr-pvp-2'
@@ -20,6 +21,34 @@ export interface HopesAndDreamsData {
   inviteUrl: string;
   descriptionParagraphs: string[];
   staff: StaffMember[];
+}
+
+export interface MediaItem {
+  id: string;
+  type: 'image' | 'video';
+  url: string;
+  caption: string;
+}
+
+export interface MinecraftersFilm {
+  slug: string;
+  title: string;
+  posterUrl: string;
+  intro: string;
+  history: Array<{
+    date: string;
+    text: string;
+  }>;
+  plotParagraphs: string[];
+  credits: string;
+  videoUrl: string;
+  media: MediaItem[];
+}
+
+export interface MinecraftersData {
+  title: string;
+  description: string;
+  films: MinecraftersFilm[];
 }
 
 export interface PartnersData {
@@ -113,10 +142,13 @@ export interface NewsPost {
   category: string;
   author: string;
   coverUrl: string;
+  media?: MediaItem[];
 }
 
 export interface SiteContent {
+  siteLogoUrl?: string;
   hopesAndDreams: HopesAndDreamsData;
+  minecrafters: MinecraftersData;
   unitedLore: UnitedLoreData;
   centralProblem: {
     coverUrl: string;

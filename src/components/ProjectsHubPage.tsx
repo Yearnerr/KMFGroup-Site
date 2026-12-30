@@ -40,15 +40,24 @@ export function ProjectsHubPage({
       kicker: `01 · Discord-сервер · Основан: ${content.hopesAndDreams.founded}`,
       title: 'Hopes & Dreams',
       description:
-        'Домашняя площадка для проектов KMFGroup и открытое сообщество с отбором от модерации.',
+        'Домашний сервер объединения и открытое сообщество с отбором от модерации.',
       actionLabel: 'Открыть сервер',
       hoverClass: 'hover:border-indigo-400/50 hover:bg-white/[0.06]',
       accentText: 'text-indigo-300',
       featured: true,
     },
     {
+      slug: 'minecrafters',
+      kicker: `02 · Переозвученные проекты · ${content.minecrafters.films.length} релиз`,
+      title: content.minecrafters.title,
+      description: content.minecrafters.description,
+      actionLabel: 'Открыть раздел',
+      hoverClass: 'hover:border-emerald-400/50 hover:bg-white/[0.06]',
+      accentText: 'text-emerald-300',
+    },
+    {
       slug: 'united-lore',
-      kicker: '02 · Главный сюжетный проект',
+      kicker: '03 · Главный сюжетный проект',
       title: 'United Lore',
       description:
         'Специальное издание Expanded Edition 1-6 вместе с предысторией United Lore: Prelude, встроенный просмотр PDF и анонс 7-ой части.',
@@ -58,7 +67,7 @@ export function ProjectsHubPage({
     },
     {
       slug: 'the-central-problem',
-      kicker: `03 · Архив KMFDuo · ${releasedCount} вышло · ${plannedCount} в планах`,
+      kicker: `04 · Архив KMFDuo · ${releasedCount} вышло · ${plannedCount} в планах`,
       title: 'The Central Problem',
       description:
         'Старый проект объединения со встроенным YouTube-плеером, описаниями серий и планами на будущие выпуски.',
@@ -68,7 +77,7 @@ export function ProjectsHubPage({
     },
     {
       slug: 'covers',
-      kicker: `04 · Музыкальные работы · ${content.covers.length} выпуск`,
+      kicker: `05 · Музыкальные работы · ${content.covers.length} выпуск`,
       title: 'Каверы на песни',
       description:
         'Отдельный раздел с общедоступными музыкальными каверами, описаниями, титрами и встроенным просмотром видео.',
@@ -78,7 +87,7 @@ export function ProjectsHubPage({
     },
     {
       slug: 'yearnerr-pvp-2',
-      kicker: `05 · Королевская Битва · ${content.yearnerrPvp2.releaseDate}`,
+      kicker: `06 · Королевская Битва · ${content.yearnerrPvp2.releaseDate}`,
       title: content.yearnerrPvp2.title,
       description:
         'Игра в жанре Королевской Битвы на острове Ареол и геймплейное продолжение United Lore с галереей скриншотов.',
@@ -93,7 +102,7 @@ export function ProjectsHubPage({
       <div className="flex flex-col gap-4 border-b border-white/10 pb-8 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="text-xs font-medium text-zinc-400">
-            Каталог отдельных страниц KMFGroup
+            Каталог отдельных страниц Hopes &amp; Dreams
           </p>
           <h1 className="mt-2 font-display text-3xl font-semibold tracking-tight text-white sm:text-4xl">
             Проекты

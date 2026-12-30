@@ -13,6 +13,7 @@ import { Footer } from './components/Footer';
 import { HomePage } from './components/HomePage';
 import { ProjectsHubPage } from './components/ProjectsHubPage';
 import { HopesAndDreamsPage } from './components/HopesAndDreamsPage';
+import { MinecraftersPage } from './components/MinecraftersPage';
 import { UnitedLorePage } from './components/UnitedLorePage';
 import { CentralProblemPage } from './components/CentralProblemPage';
 import { YearnerrPage } from './components/YearnerrPage';
@@ -26,6 +27,7 @@ import {
   AdminBar,
   AdminExitModal,
   AdminLoginModal,
+  LogoEditorModal,
 } from './components/AdminModals';
 
 const STORAGE_KEY_V4 = 'kmfgroup-site-content-v4';
@@ -96,6 +98,7 @@ export default function App() {
 
   const [githubGuideOpen, setGithubGuideOpen] = useState(false);
   const [exportOpen, setExportOpen] = useState(false);
+  const [logoEditorOpen, setLogoEditorOpen] = useState(false);
 
   useEffect(() => {
     const onHashChange = () => {
@@ -124,6 +127,7 @@ export default function App() {
     options?: {
       newsId?: string;
       projectSlug?: ProjectSlug;
+      projectSubSlug?: string;
       memberSlug?: string;
     }
   ) => {
@@ -131,7 +135,9 @@ export default function App() {
     if (path === '/news' && options?.newsId) {
       nextHash = `#/news/${encodeURIComponent(options.newsId)}`;
     } else if (path === '/projects' && options?.projectSlug) {
-      nextHash = `#/projects/${options.projectSlug}`;
+      nextHash = options.projectSubSlug
+        ? `#/projects/${options.projectSlug}/${encodeURIComponent(options.projectSubSlug)}`
+        : `#/projects/${options.projectSlug}`;
     } else if (path === '/members' && options?.memberSlug) {
       nextHash = `#/members/${encodeURIComponent(options.memberSlug)}`;
     }
@@ -143,6 +149,7 @@ export default function App() {
         path,
         newsId: options?.newsId ?? null,
         projectSlug: options?.projectSlug ?? null,
+        projectSubSlug: options?.projectSubSlug ?? null,
         memberSlug: options?.memberSlug ?? null,
       });
     }
@@ -250,13 +257,22 @@ export default function App() {
       <Header
         currentPath={route.path}
         onNavigate={(path) => navigate(path)}
+        siteLogoUrl={activeContent.siteLogoUrl}
         isAdmin={isAdmin}
         isDirty={isDirty}
+        onLogoClick={() => setLogoEditorOpen(true)}
         onAdminBadgeClick={() => setAdminExitOpen(true)}
       />
 
       <main className="flex-1">
-        {route.path === '/' && <HomePage onNavigate={navigate} />}
+        {route.path === '/' && (
+          <HomePage
+            onNavigate={navigate}
+            siteLogoUrl={activeContent.siteLogoUrl}
+            isAdmin={isAdmin}
+            onLogoClick={() => setLogoEditorOpen(true)}
+          />
+        )}
 
         {route.path === '/projects' && route.projectSlug === null && (
           <ProjectsHubPage
@@ -282,6 +298,24 @@ export default function App() {
               }
             />
           )}
+
+        {route.path === '/projects' && route.projectSlug === 'minecrafters' && (
+          <MinecraftersPage
+            data={activeContent.minecrafters}
+            activeSubSlug={route.projectSubSlug}
+            isAdmin={isAdmin}
+            onBackToProjects={() => navigate('/projects')}
+            onSelectFilm={(subSlug) =>
+              navigate('/projects', {
+                projectSlug: 'minecrafters',
+                projectSubSlug: subSlug ?? undefined,
+              })
+            }
+            onUpdate={(minecrafters) =>
+              updateDraft({ ...activeContent, minecrafters })
+            }
+          />
+        )}
 
         {route.path === '/projects' && route.projectSlug === 'united-lore' && (
           <UnitedLorePage
@@ -408,6 +442,13 @@ export default function App() {
         open={exportOpen}
         code={buildSiteDataExport(activeContent)}
         onClose={() => setExportOpen(false)}
+      />
+
+      <LogoEditorModal
+        open={logoEditorOpen}
+        logoUrl={activeContent.siteLogoUrl ?? ''}
+        onClose={() => setLogoEditorOpen(false)}
+        onSave={(siteLogoUrl) => updateDraft({ ...activeContent, siteLogoUrl })}
       />
     </div>
   );

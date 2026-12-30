@@ -3,10 +3,21 @@ import { ProjectSlug, RoutePath } from '../types';
 import { BrandLogo } from './BrandLogo';
 
 interface HomePageProps {
-  onNavigate: (path: RoutePath, options?: { newsId?: string; projectSlug?: ProjectSlug }) => void;
+  onNavigate: (
+    path: RoutePath,
+    options?: { newsId?: string; projectSlug?: ProjectSlug }
+  ) => void;
+  siteLogoUrl?: string;
+  isAdmin?: boolean;
+  onLogoClick?: () => void;
 }
 
-export function HomePage({ onNavigate }: HomePageProps) {
+export function HomePage({
+  onNavigate,
+  siteLogoUrl = '',
+  isAdmin = false,
+  onLogoClick,
+}: HomePageProps) {
   return (
     <div className="mx-auto flex w-full max-w-6xl flex-col px-4 pb-20 pt-8 sm:px-6 sm:pt-11 lg:px-8">
       {/* Главный блок с логотипом внутри кругового голубого-красного градиентного свечения */}
@@ -31,12 +42,32 @@ export function HomePage({ onNavigate }: HomePageProps) {
             }}
           />
           <div className="relative z-10 flex w-full items-center justify-center px-7 sm:px-9">
-            <BrandLogo variant="hero" className="w-full" />
+            {isAdmin && onLogoClick ? (
+              <button
+                type="button"
+                onClick={onLogoClick}
+                title="Нажмите, чтобы изменить логотип сайта"
+                aria-label="Изменить логотип сайта"
+                className="flex w-full items-center justify-center rounded-xl p-2 transition-transform duration-150 hover:scale-[1.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-400"
+              >
+                <BrandLogo
+                  variant="hero"
+                  logoUrl={siteLogoUrl}
+                  className="w-full"
+                />
+              </button>
+            ) : (
+              <BrandLogo
+                variant="hero"
+                logoUrl={siteLogoUrl}
+                className="w-full"
+              />
+            )}
           </div>
         </div>
 
         <h1 className="text-balance mt-8 max-w-4xl font-display text-[1.45rem] font-semibold leading-snug tracking-tight text-white sm:text-3xl lg:text-[2.2rem]">
-          KMFGroup - творческое объединение, создающее разного рода прикольные вещи
+          Hopes &amp; Dreams - творческое объединение, создающее разного рода прикольные вещи
         </h1>
 
         <div className="mt-7 flex flex-wrap items-center justify-center gap-4">
@@ -131,7 +162,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
               Участники
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-zinc-300">
-              Люди, стоящие за проектами и идеями KMFGroup: их профили, роли,
+              Люди, стоящие за проектами и идеями Hopes &amp; Dreams: их профили, роли,
               ссылки на творчество и личные галереи.
             </p>
           </div>

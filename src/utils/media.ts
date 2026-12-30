@@ -19,6 +19,7 @@ const YOUTUBE_ID_RE = /^[a-zA-Z0-9_-]{11}$/;
 
 const VALID_PROJECT_SLUGS: ProjectSlug[] = [
   'hopes-and-dreams',
+  'minecrafters',
   'united-lore',
   'the-central-problem',
   'yearnerr-pvp-2',
@@ -128,7 +129,86 @@ export function getYouTubeEmbedUrl(input: string): string | null {
 }
 
 /**
- * Простая проверка URL для внешних ссылок, изображений и PDF-файлов.
+ * Извлекает идентификатор файла Google Drive из ссылок view/open/uc/preview.
+ */
+export function extractGoogleDriveFileId(input: string): string | null {
+  const trimmed = input.trim();
+  if (!trimmed) {
+    return null;
+  }
+
+  let parsed: URL;
+  try {
+    const withProtocol = /^https?:\/\//i.test(trimmed)
+      ? trimmed
+      : `https://${trimmed}`;
+    parsed = new URL(withProtocol);
+  } catch {
+    return null;
+  }
+
+  const host = parsed.hostname.replace(/^www\./i, '').toLowerCase();
+  if (host !== 'drive.google.com' && host !== 'docs.google.com') {
+    return null;
+  }
+
+  const fileMatch = /\/file\/d\/([a-zA-Z0-9_-]{10,})/.exec(parsed.pathname);
+  if (fileMatch) {
+    return fileMatch[1];
+  }
+
+  const idParam = parsed.searchParams.get('id');
+  if (idParam && /^[a-zA-Z0-9_-]{10,}$/.test(idParam)) {
+    return idParam;
+  }
+
+  return null;
+}
+
+/**
+ * Возвращает embed-URL для проигрывания видео из Google Drive или null.
+ */
+export function getGoogleDriveEmbedUrl(input: string): string | null {
+  const fileId = extractGoogleDriveFileId(input);
+  if (!fileId) {
+    return null;
+  }
+  return `https://drive.google.com/file/d/${fileId}/preview`;
+}
+
+export type ResolvedVideoSource =
+  | { kind: 'iframe'; src: string; provider: 'gdrive' | 'youtube' }
+  | { kind: 'video'; src: string; provider: 'direct' };
+
+/**
+ * Определяет тип видео-источника: Google Drive, YouTube или прямой файл/ссылка.
+ */
+export function resolveVideoSource(input: string): ResolvedVideoSource | null {
+  const trimmed = input.trim();
+  if (!trimmed) {
+    return null;
+  }
+
+  const gdriveEmbed = getGoogleDriveEmbedUrl(trimmed);
+  if (gdriveEmbed) {
+    return { kind: 'iframe', src: gdriveEmbed, provider: 'gdrive' };
+  }
+
+  const ytEmbed = getYouTubeEmbedUrl(trimmed);
+  if (ytEmbed) {
+    return { kind: 'iframe', src: ytEmbed, provider: 'youtube' };
+  }
+
+  const safeUrl = sanitizeExternalUrl(trimmed);
+  if (safeUrl) {
+    return { kind: 'video', src: safeUrl, provider: 'direct' };
+  }
+
+  return null;
+}
+
+/**
+ * Простая проверка URL для внешних ссылок, изображений, видео и PDF-файлов.
  * Разрешает безопасные data:image/* (для локального сохранения небольших фото в localStorage).
  */
 export function sanitizeExternalUrl(raw: string): string | null {
@@ -145,7 +225,7 @@ export function sanitizeExternalUrl(raw: string): string | null {
     return trimmed;
   }
 
-  if (/^data:image\/(png|jpe?g|webp|gif|avif);base64,/i.test(trimmed)) {
+  if (/^data:image\/(png|jpe?g|webp|gif|avif|svg\+xml);base64,/i.test(trimmed)) {
     return trimmed;
   }
 
@@ -183,6 +263,7 @@ export interface ParsedRoute {
   path: RoutePath;
   newsId: string | null;
   projectSlug: ProjectSlug | null;
+  projectSubSlug: string | null;
   memberSlug: string | null;
 }
 
@@ -196,10 +277,24 @@ export function parseHashRoute(hash: string): ParsedRoute {
     const maybeSlug = segments[1] as ProjectSlug | undefined;
     const projectSlug =
       maybeSlug && VALID_PROJECT_SLUGS.includes(maybeSlug) ? maybeSlug : null;
-    return { path: '/projects', newsId: null, projectSlug, memberSlug: null };
+    const projectSubSlug =
+      projectSlug && segments.length > 2 ? decodeURIComponent(segments[2]) : null;
+    return {
+      path: '/projects',
+      newsId: null,
+      projectSlug,
+      projectSubSlug,
+      memberSlug: null,
+    };
   }
   if (clean.startsWith('/partners')) {
-    return { path: '/partners', newsId: null, projectSlug: null, memberSlug: null };
+    return {
+      path: '/partners',
+      newsId: null,
+      projectSlug: null,
+      projectSubSlug: null,
+      memberSlug: null,
+    };
   }
   if (clean.startsWith('/members')) {
     const segments = clean.split('/').filter(Boolean);
@@ -207,6 +302,7 @@ export function parseHashRoute(hash: string): ParsedRoute {
       path: '/members',
       newsId: null,
       projectSlug: null,
+      projectSubSlug: null,
       memberSlug: segments.length > 1 ? decodeURIComponent(segments[1]) : null,
     };
   }
@@ -216,10 +312,17 @@ export function parseHashRoute(hash: string): ParsedRoute {
       path: '/news',
       newsId: segments.length > 1 ? decodeURIComponent(segments[1]) : null,
       projectSlug: null,
+      projectSubSlug: null,
       memberSlug: null,
     };
   }
-  return { path: '/', newsId: null, projectSlug: null, memberSlug: null };
+  return {
+    path: '/',
+    newsId: null,
+    projectSlug: null,
+    projectSubSlug: null,
+    memberSlug: null,
+  };
 }
 
 /**
@@ -244,9 +347,13 @@ export function readImageFileAsPersistentUrl(file: File): Promise<string> {
   });
 }
 
+function replaceLegacyBrandName(text: string): string {
+  return text.replace(/\bKMFGroup\b/g, 'Hopes & Dreams');
+}
+
 /**
- * Переносит ранее сохранённые пользователем ссылки, фото и тексты (v1/v2/v3 -> v4),
- * не теряя добавленные материалы и подставляя прикреплённый PDF для United Lore.
+ * Переносит ранее сохранённые пользователем ссылки, фото и тексты (v1/v2/v3/v4 -> v5),
+ * не теряя добавленные материалы и подставляя прикреплённый PDF для United Lore и раздел Minecrafters.
  */
 export function migrateSiteContent(
   raw: unknown,
@@ -256,6 +363,11 @@ export function migrateSiteContent(
     return defaults;
   }
   const input = raw as Record<string, unknown>;
+
+  const siteLogoUrl =
+    typeof input.siteLogoUrl === 'string'
+      ? input.siteLogoUrl
+      : defaults.siteLogoUrl ?? '';
 
   // Hopes & Dreams
   const rawHd = input.hopesAndDreams as Record<string, unknown> | undefined;
@@ -277,9 +389,17 @@ export function migrateSiteContent(
         descriptionParagraphs:
           Array.isArray(rawHd.descriptionParagraphs) &&
           rawHd.descriptionParagraphs.length > 0
-            ? rawHd.descriptionParagraphs.filter(
-                (p): p is string => typeof p === 'string'
-              )
+            ? rawHd.descriptionParagraphs
+                .filter((p): p is string => typeof p === 'string')
+                .map((p) => {
+                  if (p.includes('одним из основателей KMFGroup')) {
+                    return 'Hopes & Dreams был создан одним из основателей - Mr. Sneeze.';
+                  }
+                  if (p.includes('домашняя площадка для проектов KMFGroup')) {
+                    return 'Сейчас это домашний сервер объединения и открытое сообщество для всех желающих - вход проходит через отбор модерации.';
+                  }
+                  return replaceLegacyBrandName(p);
+                })
             : defaults.hopesAndDreams.descriptionParagraphs,
         staff:
           Array.isArray(rawHd.staff) && rawHd.staff.length > 0
@@ -294,6 +414,37 @@ export function migrateSiteContent(
             : defaults.hopesAndDreams.staff,
       }
     : defaults.hopesAndDreams;
+
+  // Minecrafters
+  const rawMc = input.minecrafters as Record<string, unknown> | undefined;
+  const mergedMinecrafters: SiteContent['minecrafters'] =
+    rawMc && Array.isArray(rawMc.films) && rawMc.films.length > 0
+      ? {
+          title:
+            typeof rawMc.title === 'string' && rawMc.title.trim()
+              ? rawMc.title
+              : defaults.minecrafters.title,
+          description:
+            typeof rawMc.description === 'string' && rawMc.description.trim()
+              ? rawMc.description
+              : defaults.minecrafters.description,
+          films: rawMc.films
+            .filter(
+              (f): f is SiteContent['minecrafters']['films'][number] =>
+                Boolean(f) &&
+                typeof f === 'object' &&
+                typeof (f as Record<string, unknown>).slug === 'string' &&
+                typeof (f as Record<string, unknown>).title === 'string'
+            )
+            .map((f) => ({
+              ...f,
+              posterUrl: typeof f.posterUrl === 'string' ? f.posterUrl : '',
+              videoUrl: typeof f.videoUrl === 'string' ? f.videoUrl : '',
+              media: Array.isArray(f.media) ? f.media : [],
+              intro: replaceLegacyBrandName(f.intro || ''),
+            })),
+        }
+      : defaults.minecrafters;
 
   // United Lore: всегда подставляем прикреплённый PDF, если поле пустое
   const rawLore = input.unitedLore as Record<string, unknown> | undefined;
@@ -325,7 +476,7 @@ export function migrateSiteContent(
               : defaults.unitedLore.introNote,
           publisher:
             typeof rawLore.publisher === 'string' && rawLore.publisher.trim()
-              ? rawLore.publisher
+              ? replaceLegacyBrandName(rawLore.publisher)
               : defaults.unitedLore.publisher,
           chiefEditor:
             typeof rawLore.chiefEditor === 'string' && rawLore.chiefEditor.trim()
@@ -476,19 +627,45 @@ export function migrateSiteContent(
   // Members
   const mergedMembers =
     Array.isArray(input.members) && input.members.length > 0
-      ? (input.members as SiteContent['members']).filter(
-          (m) => m && typeof m.slug === 'string' && typeof m.name === 'string'
-        )
+      ? (input.members as SiteContent['members'])
+          .filter(
+            (m) => m && typeof m.slug === 'string' && typeof m.name === 'string'
+          )
+          .map((m) => ({
+            ...m,
+            fullBio:
+              typeof m.fullBio === 'string'
+                ? replaceLegacyBrandName(m.fullBio)
+                : m.fullBio,
+          }))
       : defaults.members;
 
   // News
   const mergedNews =
     Array.isArray(input.news) && input.news.length > 0
-      ? (input.news as SiteContent['news'])
+      ? (input.news as SiteContent['news']).map((post) => ({
+          ...post,
+          title:
+            typeof post.title === 'string'
+              ? replaceLegacyBrandName(post.title)
+              : post.title,
+          author:
+            typeof post.author === 'string'
+              ? replaceLegacyBrandName(post.author)
+              : post.author,
+          paragraphs: Array.isArray(post.paragraphs)
+            ? post.paragraphs.map((p) =>
+                typeof p === 'string' ? replaceLegacyBrandName(p) : p
+              )
+            : [],
+          media: Array.isArray(post.media) ? post.media : [],
+        }))
       : defaults.news;
 
   return {
+    siteLogoUrl,
     hopesAndDreams: mergedHopesAndDreams,
+    minecrafters: mergedMinecrafters,
     unitedLore: mergedUnitedLore,
     centralProblem: {
       ...defaults.centralProblem,
@@ -514,9 +691,21 @@ export function stripBlobUrls(content: SiteContent): SiteContent {
   const cleanUrl = (url: string) => (url.startsWith('blob:') ? '' : url);
   return {
     ...content,
+    siteLogoUrl: content.siteLogoUrl ? cleanUrl(content.siteLogoUrl) : '',
     hopesAndDreams: {
       ...content.hopesAndDreams,
       bannerUrl: cleanUrl(content.hopesAndDreams.bannerUrl),
+    },
+    minecrafters: {
+      ...content.minecrafters,
+      films: content.minecrafters.films.map((film) => ({
+        ...film,
+        posterUrl: cleanUrl(film.posterUrl),
+        videoUrl: cleanUrl(film.videoUrl),
+        media: film.media
+          .map((item) => ({ ...item, url: cleanUrl(item.url) }))
+          .filter((item) => Boolean(item.url)),
+      })),
     },
     unitedLore: {
       ...content.unitedLore,
@@ -541,6 +730,13 @@ export function stripBlobUrls(content: SiteContent): SiteContent {
       ...m,
       photoUrl: cleanUrl(m.photoUrl),
       media: m.media
+        .map((item) => ({ ...item, url: cleanUrl(item.url) }))
+        .filter((item) => Boolean(item.url)),
+    })),
+    news: content.news.map((post) => ({
+      ...post,
+      coverUrl: cleanUrl(post.coverUrl),
+      media: (post.media ?? [])
         .map((item) => ({ ...item, url: cleanUrl(item.url) }))
         .filter((item) => Boolean(item.url)),
     })),

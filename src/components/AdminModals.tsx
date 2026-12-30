@@ -10,9 +10,11 @@ import {
   Save,
   ShieldCheck,
   Undo2,
+  Upload,
   X,
 } from 'lucide-react';
-import { verifyAdminCode } from '../utils/media';
+import { readImageFileAsPersistentUrl, verifyAdminCode } from '../utils/media';
+import { BrandLogo } from './BrandLogo';
 
 interface AdminLoginModalProps {
   open: boolean;
@@ -421,3 +423,159 @@ export function AdminBar({
     </div>
   );
 }
+
+interface LogoEditorModalProps {
+  open: boolean;
+  logoUrl: string;
+  onClose: () => void;
+  onSave: (nextLogoUrl: string) => void;
+}
+
+export function LogoEditorModal({
+  open,
+  logoUrl,
+  onClose,
+  onSave,
+}: LogoEditorModalProps) {
+  const [draftUrl, setDraftUrl] = useState(logoUrl);
+
+  useEffect(() => {
+    if (!open) {
+      return;
+    }
+    setDraftUrl(logoUrl);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [open, logoUrl, onClose]);
+
+  if (!open) {
+    return null;
+  }
+
+  const handleLocalFile = async (file: File | undefined) => {
+    if (!file) {
+      return;
+    }
+    try {
+      const url = await readImageFileAsPersistentUrl(file);
+      setDraftUrl(url);
+    } catch {
+      setDraftUrl(URL.createObjectURL(file));
+    }
+  };
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
+      role="presentation"
+      onClick={onClose}
+    >
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="logo-editor-title"
+        className="w-full max-w-lg overflow-hidden rounded-2xl border border-orange-400/30 bg-[#121318] shadow-2xl"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="flex items-start justify-between gap-4 border-b border-white/10 px-6 py-5">
+          <div>
+            <h2
+              id="logo-editor-title"
+              className="font-display text-base font-semibold text-white sm:text-lg"
+            >
+              Логотип сайта
+            </h2>
+            <p className="mt-1 text-xs text-zinc-400">
+              Обновит логотип одновременно в шапке и на главной странице.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Закрыть редактор логотипа"
+            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/10 text-zinc-400 transition-colors hover:bg-white/10 hover:text-white"
+          >
+            <X className="h-4 w-4" />
+          </button>
+        </div>
+
+        <div className="space-y-4 px-6 py-5">
+          <div className="flex min-h-[150px] items-center justify-center rounded-xl border border-white/10 bg-[#0d0f14] p-6">
+            <BrandLogo variant="header" logoUrl={draftUrl} />
+          </div>
+
+          <div>
+            <label
+              htmlFor="site-logo-url"
+              className="block text-xs font-medium text-zinc-400"
+            >
+              Ссылка на изображение логотипа
+            </label>
+            <input
+              id="site-logo-url"
+              type="url"
+              value={draftUrl}
+              onChange={(e) => setDraftUrl(e.target.value)}
+              placeholder="https://... или ./assets/..."
+              className="mt-1.5 min-h-[40px] w-full rounded-lg border border-white/15 bg-black/50 px-3 text-xs text-white placeholder:text-zinc-500 focus:border-orange-400 focus:outline-none"
+            />
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            <label className="inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-lg border border-white/15 bg-white/5 px-3.5 text-xs font-medium text-zinc-200 transition-colors hover:bg-white/10">
+              <Upload className="h-3.5 w-3.5" />
+              Загрузить файл
+              <input
+                type="file"
+                accept="image/*"
+                className="sr-only"
+                onChange={(e) => {
+                  void handleLocalFile(e.target.files?.[0]);
+                  e.target.value = '';
+                }}
+              />
+            </label>
+
+            {draftUrl.trim() && (
+              <button
+                type="button"
+                onClick={() => setDraftUrl('')}
+                className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-white/10 px-3.5 text-xs font-medium text-zinc-300 transition-colors hover:bg-white/10 hover:text-white"
+              >
+                <RotateCcw className="h-3.5 w-3.5" />
+                Вернуть стандартный
+              </button>
+            )}
+          </div>
+
+          <div className="flex items-center justify-end gap-2.5 border-t border-white/10 pt-4">
+            <button
+              type="button"
+              onClick={onClose}
+              className="min-h-[38px] rounded-lg border border-white/15 px-4 py-2 text-xs font-medium text-zinc-200 transition-colors hover:bg-white/10"
+            >
+              Отмена
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                onSave(draftUrl.trim());
+                onClose();
+              }}
+              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg bg-orange-500 px-4 py-2 text-xs font-semibold text-zinc-950 transition-colors hover:bg-orange-400"
+            >
+              <Save className="h-3.5 w-3.5" />
+              Применить
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+

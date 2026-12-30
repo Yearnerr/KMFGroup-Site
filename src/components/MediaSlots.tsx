@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Check, Copy, ExternalLink, Image as ImageIcon, X } from 'lucide-react';
-import { sanitizeExternalUrl } from '../utils/media';
+import { resolveVideoSource, sanitizeExternalUrl } from '../utils/media';
 
 interface CoverSlotProps {
   src: string;
@@ -79,6 +79,54 @@ export function CoverSlot({
         <p className="text-sm font-medium text-zinc-200">{placeholderLabel}</p>
         {showHint && (
           <p className="mt-1 text-xs text-zinc-400">{hintText}</p>
+        )}
+      </div>
+    </div>
+  );
+}
+
+interface VideoEmbedPlayerProps {
+  url: string;
+  title: string;
+  className?: string;
+}
+
+/**
+ * Проигрывает видео из Google Drive, YouTube или прямой ссылки/файла.
+ * Если ссылка пустая или некорректная, ничего не отображает.
+ */
+export function VideoEmbedPlayer({
+  url,
+  title,
+  className = '',
+}: VideoEmbedPlayerProps) {
+  const resolved = resolveVideoSource(url);
+  if (!resolved) {
+    return null;
+  }
+
+  return (
+    <div
+      className={`overflow-hidden rounded-2xl border border-white/10 bg-zinc-950 ${className}`}
+    >
+      <div className="aspect-video w-full">
+        {resolved.kind === 'iframe' ? (
+          <iframe
+            key={resolved.src}
+            src={resolved.src}
+            title={title}
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+            allowFullScreen
+            className="h-full w-full border-0"
+          />
+        ) : (
+          <video
+            key={resolved.src}
+            src={resolved.src}
+            controls
+            preload="metadata"
+            className="h-full w-full bg-black object-contain"
+          />
         )}
       </div>
     </div>

@@ -75,13 +75,13 @@ export function UnitedLorePage({
       {/* Заголовок издания без обложки */}
       <header className="mt-8 border-b border-white/10 pb-8">
         <p className="text-xs font-medium text-sky-300">
-          Главный сюжетный проект KMFGroup
+          Главный сюжетный проект Hopes &amp; Dreams
         </p>
         <h1 className="text-balance mt-2 font-display text-3xl font-semibold tracking-tight text-white sm:text-4xl">
           United Lore
         </h1>
         <p className="mt-4 max-w-3xl text-sm leading-relaxed text-zinc-300 sm:text-[15px]">
-          Самый главный сюжетный проект KMFGroup, который объединяет оригинальных
+          Самый главный сюжетный проект Hopes &amp; Dreams, который объединяет оригинальных
           персонажей разных людей в единой вселенной.
         </p>
       </header>

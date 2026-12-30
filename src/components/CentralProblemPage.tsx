@@ -77,7 +77,7 @@ export function CentralProblemPage({
 
       <header className="mt-8 border-b border-white/10 pb-8">
         <p className="text-xs font-medium text-rose-300">
-          Архив KMFDuo (раннее название KMFGroup)
+          Архив KMFDuo (раннее название Hopes &amp; Dreams)
         </p>
         <h1 className="mt-2 font-display text-3xl font-semibold tracking-tight text-white sm:text-4xl">
           The Central Problem

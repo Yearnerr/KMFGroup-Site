@@ -45,7 +45,7 @@
   );
 }
 
-/* Soft white halo directly behind the KMFGroup logo text so black letters stay legible */
+/* Soft white halo directly behind the Hopes & Dreams logo text so black letters stay legible */
 .kmf-logo-glow-header {
   filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.85))
     drop-shadow(0 0 12px rgba(255, 255, 255, 0.45));

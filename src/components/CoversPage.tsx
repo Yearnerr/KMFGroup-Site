@@ -95,7 +95,7 @@ export function CoversPage({
           Каверы на песни
         </h1>
         <p className="mt-3 max-w-2xl text-sm leading-relaxed text-zinc-300 sm:text-[15px]">
-          Общедоступные каверы KMFGroup с описанием, титрами и встроенным видео.
+          Общедоступные каверы Hopes &amp; Dreams с описанием, титрами и встроенным видео.
         </p>
       </header>
 

@@ -287,7 +287,7 @@ export function PartnersPage({ data, isAdmin, onUpdate }: PartnersPageProps) {
 
               <div className="space-y-1.5 border-t border-red-300/25 pt-4 text-xs leading-relaxed text-red-100/80">
                 <p>
-                  [ВНИМАНИЕ! Не является проплаченной рекламой от каких-либо
+                  ВНИМАНИЕ! Не является проплаченной рекламой от каких-либо
                   компаний вроде ClownsProd и иных коммерческих и некоммерческих
                   организаций, любые совпадения с реальными людьми случайны, а
                   данное заявление на 100% стоит рассматривать как шуточное и
@@ -299,7 +299,7 @@ export function PartnersPage({ data, isAdmin, onUpdate }: PartnersPageProps) {
                   Роскомнадзоре.
                 </p>
                 <p>
-                  Реклама. ООО «КлоунсПрод», ИНН 7400005267. erid: 2VtzquCLOWN]
+                  Реклама. ООО «КлоунсПрод», ИНН 7400005267. erid: 2VtzquCLOWN
                 </p>
               </div>
             </div>

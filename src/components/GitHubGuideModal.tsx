@@ -13,7 +13,7 @@ const STEPS = [
   },
   {
     title: '2. Создайте публичный репозиторий на GitHub',
-    body: 'Зайдите на github.com, нажмите New repository, задайте имя (например, kmfgroup-site), выберите видимость Public и нажмите Create repository.',
+    body: 'Зайдите на github.com, нажмите New repository, задайте имя (например, hopes-and-dreams-site), выберите видимость Public и нажмите Create repository.',
   },
   {
     title: '3. Загрузите содержимое папки dist в репозиторий',
@@ -25,7 +25,7 @@ const STEPS = [
   },
   {
     title: '5. Поделитесь готовой ссылкой',
-    body: 'Через 1-2 минуты сайт откроется для всех по адресу https://ВАШ_НИК.github.io/kmfgroup-site/. Если назвать репозиторий ВАШ_НИК.github.io, адрес будет коротким.',
+    body: 'Через 1-2 минуты сайт откроется для всех по адресу https://ВАШ_НИК.github.io/hopes-and-dreams-site/. Если назвать репозиторий ВАШ_НИК.github.io, адрес будет коротким.',
   },
 ];
 

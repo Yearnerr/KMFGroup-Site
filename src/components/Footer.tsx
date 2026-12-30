@@ -17,7 +17,7 @@ export function Footer({
     <footer className="border-t border-white/10 bg-black/25">
       <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-8 text-xs text-zinc-400 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <span className="font-semibold text-zinc-200">KMFGroup</span>
+          <span className="font-semibold text-zinc-200">Hopes &amp; Dreams</span>
           <span aria-hidden="true">·</span>
           <span>Творческое объединение</span>
           <span aria-hidden="true">·</span>

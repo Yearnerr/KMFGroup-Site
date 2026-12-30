@@ -218,7 +218,7 @@ export function MembersPage({
             <div className="flex flex-col justify-between md:col-span-8">
               <div>
                 <p className="text-xs font-medium text-zinc-400">
-                  Участник KMFGroup
+                  Участник Hopes &amp; Dreams
                 </p>
                 {showEdit ? (
                   <div className="mt-2 space-y-3">

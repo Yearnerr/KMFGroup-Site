@@ -1,15 +1,16 @@
 import { SiteContent } from '../types';
 
 export const DEFAULT_SITE_CONTENT: SiteContent = {
+  "siteLogoUrl": "",
   "hopesAndDreams": {
     "title": "Hopes & Dreams",
     "founded": "сентябрь 2025",
     "bannerUrl": "./assets/aistudio/Holliday.png",
     "inviteUrl": "https://discord.gg/9bV3GugxAF",
     "descriptionParagraphs": [
-      "Hopes & Dreams был создан одним из основателей KMFGroup - Mr. Sneeze.",
+      "Hopes & Dreams был создан одним из основателей - Mr. Sneeze.",
       "Изначально сервер создавался как Minecraft-сервер, чтобы собираться и играть вместе. Со временем он вырос и переформировался в Hopes & Dreams.",
-      "Сейчас это домашняя площадка для проектов KMFGroup, а также открытый сервер для всех желающих - вход проходит через отбор модерации."
+      "Сейчас это домашний сервер объединения и открытое сообщество для всех желающих - вход проходит через отбор модерации."
     ],
     "staff": [
       {
@@ -34,11 +35,40 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
       }
     ]
   },
+  "minecrafters": {
+    "title": "Minecrafters",
+    "description": "Переозвученные проекты, в основе которых лежит конфликт AutoCUMS и Майнкрафтеров",
+    "films": [
+      {
+        "slug": "2023",
+        "title": "Minecrafters 2023",
+        "posterUrl": "",
+        "intro": "Minecrafters (Майнкрафтеры 2023) - Переозвученный проект KMFDuo Production (ныне Hopes & Dreams). Является первым глобальным в серии Minecrafters.",
+        "history": [
+          {
+            "date": "30 мая 2023 года",
+            "text": "Прошла официальная премьера Minecrafters"
+          },
+          {
+            "date": "3 сентября 2023 года",
+            "text": "Minecrafters официально вышли в цифровой релиз и их теперь может посмотреть каждый"
+          }
+        ],
+        "plotParagraphs": [
+          "Матветрон прилетает за Всекубом на планету Земля. Всекуб за время своего пребывания на Земле воздействовал на людей, привив им любовь к квадратной геометрии. После была создана игра Minecraft.",
+          "На Землю пришли AutoCUMS во главе с OptiCUM Prime. Они искали Всекуб чтобы получить его раньше Матветрона."
+        ],
+        "credits": "Все роли, монтажная работа, сведение звука и т.д. были сделаны Yearnerr - Nuclear Ant.",
+        "videoUrl": "",
+        "media": []
+      }
+    ]
+  },
   "unitedLore": {
     "editionTitle": "UNITED LORE: EXPANDED EDITION 1-6",
     "tagline": "Погрузитесь в обновленную историю Центральной Реальности в самом полном издании.",
     "introNote": "Данное издание подготовлено специально для широкой публикации.",
-    "publisher": "Творческое объединение KMFGroup",
+    "publisher": "Творческое объединение Hopes & Dreams",
     "chiefEditor": "Yearnerr - Nuclear Ant",
     "releaseYear": "2025",
     "expandedPdfUrl": "/KMFGroup-Site/assets/aistudio/UNITED_LORE_EXPANDED_EDITION_1-6_f5747a58.pdf",
@@ -110,7 +140,7 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
   },
   "centralProblem": {
     "coverUrl": "",
-    "description": "The Central Problem - старый проект KMFDuo (раннее название KMFGroup).",
+    "description": "The Central Problem - старый проект KMFDuo (раннее название Hopes & Dreams).",
     "episodes": [
       {
         "id": 1,
@@ -212,7 +242,7 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
       "slug": "mr-sneeze",
       "name": "Mr. Sneeze",
       "shortInfo": "Сооснователь команды и создатель Hopes & Dreams. Помогает во многих проектах.",
-      "fullBio": "Сооснователь команды KMFGroup и создатель Discord-сервера Hopes & Dreams. Помогает во многих проектах объединения и участвует в развитии сообщества.",
+      "fullBio": "Сооснователь творческого объединения Hopes & Dreams и создатель одноимённого Discord-сервера. Помогает во многих проектах и участвует в развитии сообщества.",
       "photoUrl": "./assets/aistudio/5f89b41da7be876b072d9bf7ad6c0dca.png",
       "links": [],
       "media": []
@@ -222,7 +252,7 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
       "slug": "yearnerr-nuclear-ant",
       "name": "Yearnerr - Nuclear Ant",
       "shortInfo": "Сооснователь команды и создатель множества проектов, таких как Yearnerr PVP 1/2, United Lore, каверов и переозвучек.",
-      "fullBio": "Сооснователь KMFGroup, главный редактор United Lore: Expanded Edition 1-6 и создатель множества проектов объединения: Yearnerr PVP 1/2, United Lore, каверов и переозвучек.",
+      "fullBio": "Сооснователь Hopes & Dreams, главный редактор United Lore: Expanded Edition 1-6 и создатель множества проектов объединения: Yearnerr PVP 1/2, United Lore, каверов и переозвучек.",
       "photoUrl": "./assets/aistudio/867f55b8040019f7e699c4bc538be166bc9f6519_full.jpg",
       "links": [],
       "media": []
@@ -242,7 +272,7 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
       "slug": "cursedarchi",
       "name": "Cursedarchi",
       "shortInfo": "Активный творческий деятель, помогающая во многих нынешних проектах.",
-      "fullBio": "Активная участница KMFGroup и главный модератор Hopes & Dreams. Помогает в редактировании и развитии многих текущих проектов объединения.",
+      "fullBio": "Активная участница и главный модератор Hopes & Dreams. Помогает в редактировании и развитии многих текущих проектов объединения.",
       "photoUrl": "./assets/aistudio/bdd2c35a8a5f89958374d09ad5bf0dfd.png",
       "links": [],
       "media": []
@@ -259,22 +289,24 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
         "В итоге своего непродолжительного путешествия он разбился и был разворован на металл."
       ],
       "category": "ПИДАРАСЫ",
-      "author": "KMFGroup",
-      "coverUrl": ""
+      "author": "Hopes & Dreams",
+      "coverUrl": "",
+      "media": []
     },
     {
       "id": "new-site-launch-2026-12-30",
       "date": "2026-12-30",
-      "title": "Запуск нового сайта KMFGroup",
+      "title": "Запуск нового сайта Hopes & Dreams",
       "excerpt": "Мы открыли обновлённый сайт объединения - теперь проекты, издания, каверы, участники и новости собираются в одном месте.",
       "paragraphs": [
-        "Сегодня у KMFGroup появился свой новый сайт. У каждого проекта и участника теперь своя отдельная страница, а общий раздел помогает быстро перейти к нужному направлению.",
+        "Сегодня у Hopes & Dreams появился свой новый сайт. У каждого проекта и участника теперь своя отдельная страница, а общий раздел помогает быстро перейти к нужному направлению.",
         "В разделе новостей будут выходить короткие заметки и обновления с точной датой публикации.",
         "Дальше будем постепенно добавлять материалы, фото, видео и новые записи. Следите за обновлениями!"
       ],
       "category": "Сайт",
-      "author": "KMFGroup",
-      "coverUrl": ""
+      "author": "Hopes & Dreams",
+      "coverUrl": "",
+      "media": []
     }
   ]
 };
