@@ -213,7 +213,7 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
       "name": "Mr. Sneeze",
       "shortInfo": "Сооснователь команды и создатель Hopes & Dreams. Помогает во многих проектах.",
       "fullBio": "Сооснователь команды KMFGroup и создатель Discord-сервера Hopes & Dreams. Помогает во многих проектах объединения и участвует в развитии сообщества.",
-      "photoUrl": "public/assets/aistudio/5f89b41da7be876b072d9bf7ad6c0dca.png",
+      "photoUrl": "https://drive.google.com/file/d/1u6tNmcFCxXL1Ao8a4BYGRqQm3jQG5FZp/view?usp=drive_link",
       "links": [],
       "media": []
     },
