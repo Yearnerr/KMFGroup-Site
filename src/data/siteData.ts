@@ -114,56 +114,56 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
     "episodes": [
       {
         "id": 1,
-        "title": "Серия 1 (без названия)",
-        "summary": "Добавьте описание первой вышедшей серии.",
-        "youtubeUrl": "",
+        "title": "Beginning",
+        "summary": "Добро пожаловать... Добро пожаловать в Центральную Вселенную...",
+        "youtubeUrl": "https://www.youtube.com/watch?v=Bz_B_6rQ6Yw&t=2s",
         "status": "released"
       },
       {
         "id": 2,
-        "title": "Серия 2 (без названия)",
-        "summary": "Добавьте описание второй вышедшей серии.",
-        "youtubeUrl": "",
+        "title": "The Bridge",
+        "summary": "Дейву, Карлу и Егору надо перебраться на другую сторону моста, но недавно Центральная Цитадель поставила силовые поля. Придётся их отключить, главное, чтобы их не догнали преследователи.",
+        "youtubeUrl": "https://www.youtube.com/watch?v=tWwb2PNX6jA&t=108s",
         "status": "released"
       },
       {
         "id": 3,
-        "title": "Серия 3 (без названия)",
-        "summary": "Добавьте описание третьей вышедшей серии.",
-        "youtubeUrl": "",
+        "title": "Location of the Savior",
+        "summary": "Егор, Дейв и Карл должны продолжить продвигаться к главной базе сопротивление \"Белая Роща\". Сейчас их путь лежит через базу Дзета.",
+        "youtubeUrl": "https://www.youtube.com/watch?v=QxfH8Eqk5Fk&t=194s",
         "status": "released"
       },
       {
         "id": 4,
-        "title": "Серия 4 (без названия)",
-        "summary": "Добавьте описание четвёртой вышедшей серии.",
-        "youtubeUrl": "",
+        "title": "The discovery of the century",
+        "summary": "Доктор Брайан и Лекс отправляются на базу Чёрная Меза для презентации результатов важного исследования.",
+        "youtubeUrl": "https://www.youtube.com/watch?v=ROW1sqrm3_k&t=6s",
         "status": "released"
       },
       {
         "id": 5,
-        "title": "Серия 5",
+        "title": "TBD",
         "summary": "Планируемый выпуск.",
         "youtubeUrl": "",
         "status": "planned"
       },
       {
         "id": 6,
-        "title": "Серия 6",
+        "title": "TBD",
         "summary": "Планируемый выпуск.",
         "youtubeUrl": "",
         "status": "planned"
       },
       {
         "id": 7,
-        "title": "Серия 7",
+        "title": "TBD",
         "summary": "Планируемый выпуск.",
         "youtubeUrl": "",
         "status": "planned"
       },
       {
         "id": 8,
-        "title": "Серия 8",
+        "title": "TBD",
         "summary": "Планируемый выпуск.",
         "youtubeUrl": "",
         "status": "planned"
