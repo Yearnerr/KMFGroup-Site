@@ -4,7 +4,7 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
   "hopesAndDreams": {
     "title": "Hopes & Dreams",
     "founded": "сентябрь 2025",
-    "bannerUrl": "public/assets/aistudio/Holliday.png",
+    "bannerUrl": "./assets/aistudio/Holliday.png",
     "inviteUrl": "https://discord.gg/9bV3GugxAF",
     "descriptionParagraphs": [
       "Hopes & Dreams был создан одним из основателей KMFGroup - Mr. Sneeze.",
@@ -191,7 +191,7 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
     }
   ],
   "partners": {
-    "clownsProdPhotoUrl": "",
+    "clownsProdPhotoUrl": "https://clwn.org/_vercel/image?url=%2Fimages%2Flogo.svg&w=320&q=80",
     "clownsProdDescription": "ClownsProd – это творческое объединение и т.д. Наши многоуважаемые друзья и спонсоры некоторых проектов. Возможно уклоняется от налоговой, но это пока не подтверждено.",
     "clownsProdWebsite": "https://clwn.org/",
     "clownsProdDiscord": "https://discord.gg/9cjzAekvT7",
