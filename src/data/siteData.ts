@@ -42,7 +42,7 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
       {
         "slug": "2023",
         "title": "Minecrafters 2023",
-        "posterUrl": "",
+        "posterUrl": "./assets/aistudio/Minecrafters_1_PosterMain.webp",
         "intro": "Minecrafters (Майнкрафтеры 2023) - Переозвученный проект KMFDuo Production (ныне Hopes & Dreams). Является первым глобальным в серии Minecrafters.",
         "history": [
           {
@@ -59,7 +59,7 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
           "На Землю пришли AutoCUMS во главе с OptiCUM Prime. Они искали Всекуб чтобы получить его раньше Матветрона."
         ],
         "credits": "Все роли, монтажная работа, сведение звука и т.д. были сделаны Yearnerr - Nuclear Ant.",
-        "videoUrl": "",
+        "videoUrl": "https://drive.google.com/file/d/1FBiKxetXYmuhg4iwWC0l3wgr20kSLcEk/view?usp=drive_link",
         "media": []
       }
     ]
