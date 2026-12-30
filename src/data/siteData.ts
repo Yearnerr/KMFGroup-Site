@@ -1,7 +1,7 @@
 import { SiteContent } from '../types';
 
 export const DEFAULT_SITE_CONTENT: SiteContent = {
-  "siteLogoUrl": "",
+  "siteLogoUrl": "./assets/aistudio/hopes__dreams_1K_christmas.png",
   "hopesAndDreams": {
     "title": "Hopes & Dreams",
     "founded": "сентябрь 2025",
@@ -242,7 +242,7 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
       "slug": "mr-sneeze",
       "name": "Mr. Sneeze",
       "shortInfo": "Сооснователь команды и создатель Hopes & Dreams. Помогает во многих проектах.",
-      "fullBio": "Сооснователь творческого объединения Hopes & Dreams и создатель одноимённого Discord-сервера. Помогает во многих проектах и участвует в развитии сообщества.",
+      "fullBio": "Сооснователь команды Hopes & Dreams и создатель Discord-сервера Hopes & Dreams. Помогает во многих проектах объединения и участвует в развитии сообщества.",
       "photoUrl": "./assets/aistudio/5f89b41da7be876b072d9bf7ad6c0dca.png",
       "links": [],
       "media": []
@@ -272,7 +272,7 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
       "slug": "cursedarchi",
       "name": "Cursedarchi",
       "shortInfo": "Активный творческий деятель, помогающая во многих нынешних проектах.",
-      "fullBio": "Активная участница и главный модератор Hopes & Dreams. Помогает в редактировании и развитии многих текущих проектов объединения.",
+      "fullBio": "Активная участница Hopes & Dreams и главный модератор Hopes & Dreams. Помогает в редактировании и развитии многих текущих проектов объединения.",
       "photoUrl": "./assets/aistudio/bdd2c35a8a5f89958374d09ad5bf0dfd.png",
       "links": [],
       "media": []
