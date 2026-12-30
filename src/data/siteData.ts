@@ -232,7 +232,7 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
       "slug": "runel",
       "name": "Runel",
       "shortInfo": "Активный деятель команды и создатель персональных Minecraft-модов.",
-      "fullBio": "Активный участник KMFGroup и разработчик персональных Minecraft-модов. Также участвует в жизни команды и модерации.",
+      "fullBio": "TBD",
       "photoUrl": "./assets/aistudio/a27206d48e3e6762f4adf7598132ef46.png",
       "links": [],
       "media": []
@@ -249,6 +249,19 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
     }
   ],
   "news": [
+    {
+      "id": "post-1798646408984",
+      "date": "2026-12-30",
+      "title": "Поезд пошёл не по плану",
+      "excerpt": "К большому сожалению, поезд, украденный китайцами, был полностью провальным.",
+      "paragraphs": [
+        "К большому сожалению, поезд, украденный китайцами, был полностью провальным.",
+        "В итоге своего непродолжительного путешествия он разбился и был разворован на металл."
+      ],
+      "category": "ПИДАРАСЫ",
+      "author": "KMFGroup",
+      "coverUrl": ""
+    },
     {
       "id": "new-site-launch-2026-12-30",
       "date": "2026-12-30",
